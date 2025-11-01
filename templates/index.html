@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focus Detector</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Focus Detector</h1>
+      <div class="video-panel">
+        <img id="video" src="/video_feed" alt="video stream">
+        <div id="overlay">
+          <div id="focus">Focus: --%</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="refresh">Refresh Focus</button>
+      </div>
+    </div>
+
+    <script>
+      async function refreshFocus(){
+        try{
+          const res = await fetch('/focus');
+          const data = await res.json();
+          const f = data.focus;
+          document.getElementById('focus').innerText = `Focus: ${f !== null ? f.toFixed(1) + '%' : '--'}`;
+        }catch(e){
+          document.getElementById('focus').innerText = 'Focus: --%';
+        }
+      }
+
+      document.getElementById('refresh').addEventListener('click', refreshFocus);
+      // poll every 2s
+      setInterval(refreshFocus, 2000);
+      // initial
+      refreshFocus();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+body{font-family: Arial, sans-serif;background:#121212;color:#eee;margin:0;padding:20px}
+.container{max-width:900px;margin:0 auto}
+h1{text-align:center}
+.video-panel{position:relative;border:2px solid #333;padding:8px;background:#000}
+.video-panel img{width:100%;height:auto;display:block}
+#overlay{position:absolute;left:16px;top:16px}
+#focus{background:rgba(0,0,0,0.6);padding:8px 12px;border-radius:6px;font-size:18px}
+.controls{margin-top:12px;text-align:center}
+button{padding:8px 14px;border-radius:6px;border:none;background:#1976d2;color:#fff;cursor:pointer}
+button:hover{background:#135ea6}
